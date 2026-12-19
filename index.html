@@ -356,7 +356,7 @@ let TQ='';try{TQ=new URLSearchParams(location.search).get('t')||''}catch(e){}
 const land=()=>{try{const u=new URL(location.href);if(u.searchParams.get('paid')){u.searchParams.delete('paid');history.replaceState(null,'',u);role='buy';render();say('已從綠界返回，付款結果確認中');setTimeout(()=>load().catch(()=>{}),4000)}}catch(e){}if(!TQ)return;const t=S.groups.find(x=>String(x.id)===TQ);TQ='';if(!t)return;FL.k=ctry(t.city);role='buy';render();const e=$('t'+t.id);if(e){e.classList.add('hl');e.scrollIntoView({block:'center'})}};
 const start=async d=>{if(!LIVE&&valid(d?.DB)){DB=d.DB;D=d.D||{};role=d.role||role}if(LIVE){$('demo').textContent='測試營運中：收款尚未開放，請勿自行墊款或私下匯款';render();try{await new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=y;s.onerror=n;document.head.append(s)});sb=supabase.createClient(CFG.url,CFG.key);await sb.auth.getSession();await load()}catch(e){say(err(e))}}else await load()};
 hot?.ready?hot.ready(start):start(hot?.data??{});
-}</script><style id="brand">
+}</script><style id="brand">.pre{max-width:none!important;width:100%!important}
 :root,:root[data-theme=dark]{color-scheme:light;--bg:#FBFBF9;--ink:#121C25;--sky:#F4F6F6;--mist:#F4F6F6;--card:#fff;--line:#E2E8EB;--mute:#5A6A75;--red:#CF2320;--btn:#CF2320;--sh:0 1px 2px rgba(18,28,37,.05),0 10px 28px -18px rgba(18,28,37,.25)}
 body{background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2{font-weight:800;letter-spacing:-.01em}
