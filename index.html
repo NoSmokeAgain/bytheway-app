@@ -17,19 +17,6 @@ button{border:1px solid var(--ink);background:none;padding:8px 16px;font-weight:
 label{display:block;font-size:14px;font-weight:500}label input,label select{font-weight:400;font-size:16px;margin-top:4px}.ck{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:15px}.ck input{margin-top:2px}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.w{grid-column:1/-1}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mute{color:var(--mute);font-size:14px}.bad{color:var(--red);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><style id="fx">
-/* 對齊官網 Framer：寬度 1120、左右 40、段落 96–112、卡片 20 圓角、標題尺寸 */
-.band{padding:clamp(56px,8vw,104px) max(40px,calc((100% - 1120px)/2))}
-header,footer,.atabs{padding-left:max(40px,calc((100% - 1120px)/2));padding-right:max(40px,calc((100% - 1120px)/2))}
-header{min-height:72px}
-h2{font-size:clamp(26px,3.3vw,40px);line-height:1.25;margin-bottom:20px}
-.cover h1{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.02em}
-.eye{font-family:Inter,"Noto Sans TC",sans-serif}
-:root{--r:20px}.tp,.o,.panel,.note{border-radius:20px}
-header b{margin-right:auto}
-nav.site{display:flex;gap:28px;margin-right:12px}nav.site a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}nav.site a:hover{color:var(--ink)}
-footer{padding-top:40px;padding-bottom:40px}footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}footer a.lnk{color:var(--mute);font-size:14px;text-decoration:none;padding:6px 0}footer a.lnk:hover{color:var(--ink)}
-@media(max-width:760px){nav.site{display:none}.band{padding:clamp(44px,10vw,64px) 20px}header,footer,.atabs{padding-left:20px;padding-right:20px}}
 </style></head><body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding:10px max(16px,calc((100% - 1160px)/2))}
@@ -447,4 +434,24 @@ dialog{border-radius:20px!important;border:0!important;box-shadow:0 40px 80px -3
 @media (prefers-reduced-motion:reduce){.cover *{animation:none!important}}
 .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;line-height:1}
 </style>
-</body></html>
+<style id="fx">
+/* 對齊官網 Framer：寬度 1120、左右 40、段落 96–112、卡片 20 圓角、標題尺寸 */
+.band{padding:clamp(56px,8vw,104px) max(40px,calc((100% - 1120px)/2))}
+header,footer,.atabs{padding-left:max(40px,calc((100% - 1120px)/2));padding-right:max(40px,calc((100% - 1120px)/2))}
+header{min-height:72px}
+h2{font-size:clamp(26px,3.3vw,40px);line-height:1.25;margin-bottom:20px}
+.cover h1{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.02em}
+.eye{font-family:Inter,"Noto Sans TC",sans-serif}
+:root{--r:20px}.tp,.o,.panel,.note{border-radius:20px}
+header b{margin-right:auto}
+nav.site{display:flex;gap:28px;margin-right:12px}nav.site a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}nav.site a:hover{color:var(--ink)}
+footer{padding-top:40px;padding-bottom:40px}footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}footer a.lnk{color:var(--mute);font-size:14px;text-decoration:none;padding:6px 0}footer a.lnk:hover{color:var(--ink)}
+@media(max-width:760px){nav.site{display:none}.band{padding:clamp(44px,10vw,64px) 20px}header,footer,.atabs{padding-left:20px;padding-right:20px}}
+
+header,footer,.atabs{padding-left:max(40px,calc((100% - 1120px)/2))!important;padding-right:max(40px,calc((100% - 1120px)/2))!important}
+.band{padding-left:max(40px,calc((100% - 1120px)/2))!important;padding-right:max(40px,calc((100% - 1120px)/2))!important}
+.cover picture{right:max(40px,calc((100% - 1120px)/2))!important}
+footer .fl button.lnk{text-decoration:none;padding:6px 0;min-height:0;font-size:14px}
+.cover h1,.cover p,.cover .row,.cover picture{animation-duration:.45s!important;animation-delay:0s!important}
+@media(max-width:760px){header,footer,.atabs,.band{padding-left:20px!important;padding-right:20px!important}.cover picture{right:20px!important}}
+</style></body></html>
