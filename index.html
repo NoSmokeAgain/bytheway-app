@@ -17,6 +17,19 @@ button{border:1px solid var(--ink);background:none;padding:8px 16px;font-weight:
 label{display:block;font-size:14px;font-weight:500}label input,label select{font-weight:400;font-size:16px;margin-top:4px}.ck{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:15px}.ck input{margin-top:2px}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.w{grid-column:1/-1}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mute{color:var(--mute);font-size:14px}.bad{color:var(--red);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style id="fx">
+/* 對齊官網 Framer：寬度 1120、左右 40、段落 96–112、卡片 20 圓角、標題尺寸 */
+.band{padding:clamp(56px,8vw,104px) max(40px,calc((100% - 1120px)/2))}
+header,footer,.atabs{padding-left:max(40px,calc((100% - 1120px)/2));padding-right:max(40px,calc((100% - 1120px)/2))}
+header{min-height:72px}
+h2{font-size:clamp(26px,3.3vw,40px);line-height:1.25;margin-bottom:20px}
+.cover h1{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.02em}
+.eye{font-family:Inter,"Noto Sans TC",sans-serif}
+:root{--r:20px}.tp,.o,.panel,.note{border-radius:20px}
+header b{margin-right:auto}
+nav.site{display:flex;gap:28px;margin-right:12px}nav.site a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}nav.site a:hover{color:var(--ink)}
+footer{padding-top:40px;padding-bottom:40px}footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}footer a.lnk{color:var(--mute);font-size:14px;text-decoration:none;padding:6px 0}footer a.lnk:hover{color:var(--ink)}
+@media(max-width:760px){nav.site{display:none}.band{padding:clamp(44px,10vw,64px) 20px}header,footer,.atabs{padding-left:20px;padding-right:20px}}
 </style></head><body>
 <style>
 header{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding:10px max(16px,calc((100% - 1160px)/2))}
@@ -30,7 +43,7 @@ footer{padding:28px max(16px,calc((100% - 1160px)/2));border-top:1px solid var(-
 .talk{margin:12px 0;padding:14px;background:var(--mist);border-radius:8px}.talk .msg{margin:0 0 8px;max-width:88%;background:var(--card)}.talk .mym{margin-left:auto}.sug{display:flex;flex-wrap:wrap;gap:8px}.sug button{font-weight:400;font-size:14px;border-color:var(--line);text-align:left}
 </style>
 <div class="demo" id="demo">示範模式：資料都是範例，付款不會收錢</div>
-<header><b class="logo"><svg class="pin" viewBox="19 17 62 63" width="24" height="24" aria-hidden="true"><path d="M23 45Q23 41 28 41H72Q77 41 77 45L73 70Q72 77 65 77H35Q28 77 27 70Z" fill="#CF2320"/><path d="M34 42Q33 23 44 23Q51 23 51 32L57 42L65 23" fill="none" stroke="#121C25" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 57Q45 65 50 59Q55 65 61 57" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ByTheWay</span> 順便買</b><nav aria-label="身分"><button id="n-buy" data-a="role" data-v="buy">我要買</button><button id="n-carry" data-a="role" data-v="carry">我要帶</button><button id="n-admin" data-a="role" data-v="admin" hidden>後台</button><button id="n-bell" data-a="bell" aria-label="通知" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.5 15.5h15L18 12.6V9a6 6 0 0 0-6-6Zm-2.2 15a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button><button id="n-me" data-a="login">登入</button></nav></header>
+<header><b class="logo"><svg class="pin" viewBox="19 17 62 63" width="24" height="24" aria-hidden="true"><path d="M23 45Q23 41 28 41H72Q77 41 77 45L73 70Q72 77 65 77H35Q28 77 27 70Z" fill="#CF2320"/><path d="M34 42Q33 23 44 23Q51 23 51 32L57 42L65 23" fill="none" stroke="#121C25" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 57Q45 65 50 59Q55 65 61 57" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ByTheWay</span> 順便買</b><nav class="site" aria-label="官網"><a href="https://bytheway.tw/daigouzhu">代購主</a><a href="https://bytheway.tw/trips">旅程</a><a href="https://bytheway.tw/guide">指南</a></nav><nav aria-label="身分"><button id="n-buy" data-a="role" data-v="buy">我要買</button><button id="n-carry" data-a="role" data-v="carry">我要帶</button><button id="n-admin" data-a="role" data-v="admin" hidden>後台</button><button id="n-bell" data-a="bell" aria-label="通知" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.5 15.5h15L18 12.6V9a6 6 0 0 0-6-6Zm-2.2 15a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button><button id="n-me" data-a="login">登入</button></nav></header>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(20px,4vw,52px);align-items:start}.panel{background:var(--card);border-radius:14px;padding:20px}
 .tag{background:var(--card);border-radius:8px;padding:0 22px 22px;overflow:hidden}.tag .ci{display:block;width:calc(100% + 44px);margin:0 -22px 16px;aspect-ratio:16/9;object-fit:cover}
@@ -100,7 +113,7 @@ footer{background:var(--mist);border-top:0;padding-block:36px}.fl{display:flex;g
 .faq{display:grid;gap:10px;margin-top:16px;max-width:820px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';color:var(--btn);font-size:20px;line-height:1}.faq details[open] summary::after{content:'−'}.faq p{margin:10px 0 0;color:var(--mute)}
 .heat{margin:4px 0 22px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.heat p{margin:0 0 8px}
 </style>
-<main id="app"></main><footer><b>ByTheWay 順便買</b>　共享旅程購物平台<br>You travel. We shop. You earn.<div class="fl"><button class="lnk" data-a="role" data-v="help">買賣保障與客服</button><button class="lnk" data-a="role" data-v="terms">服務條款與隱私權</button></div></footer><dialog id="dlg" aria-labelledby="dh"></dialog><div id="toast" role="status"></div>
+<main id="app"></main><footer><b>ByTheWay 順便買</b>　共享旅程購物平台<br>You travel. We shop. You earn.<div class="fl"><a class="lnk" href="https://bytheway.tw/daigouzhu">什麼是代購主</a><a class="lnk" href="https://bytheway.tw/guide">代購主指南</a><a class="lnk" href="https://bytheway.tw/">官網</a><button class="lnk" data-a="role" data-v="help">買賣保障與客服</button><button class="lnk" data-a="role" data-v="terms">服務條款與隱私權</button></div></footer><dialog id="dlg" aria-labelledby="dh"></dialog><div id="toast" role="status"></div>
 <script>{
 // 正式上線時填入 Supabase 專案網址與 publishable key（可公開）；留空就是示範模式
 const CFG={url:'https://othknykewhbvzrgxboms.supabase.co',key:'sb_publishable_da_SHni7Os7_f8LmIuqJHA_vMUJTzuT',google:false};
