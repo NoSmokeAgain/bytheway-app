@@ -1,0 +1,21 @@
+{
+  "name": "ByTheWay 順便買",
+  "short_name": "順便買",
+  "description": "順路幫買、收到貨才撥款的代購平台",
+  "lang": "zh-Hant-TW",
+  "start_url": "/?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "近期旅程", "url": "/#trips"},
+    {"name": "估代購價", "url": "/#est"},
+    {"name": "登記旅程", "url": "/#carry"}
+  ]
+}

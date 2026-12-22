@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><base href="/"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><base href="/"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FAF9F6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="順便買"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="找到正要出國的人，請他順便帶回來。站內議價，收到貨才撥款。即將開放。"><meta property="og:type" content="website"><meta property="og:site_name" content="ByTheWay 順便買"><meta property="og:title" content="ByTheWay 順便買｜你剛好出國，我剛好想買"><meta property="og:description" content="找到正要出國的人，請他順便帶回來。站內議價，收到貨才撥款。即將開放。"><meta property="og:image" content="https://app.bytheway.tw/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>順便買後台</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="共享旅程購物平台「ByTheWay 順便買」的可操作原型，品牌標語為「你剛好出國，我剛好想買。」首頁列出代購主的旅程：國家、出發到回臺日期、行李剩餘公斤。買家在站內詢問，代購主直接報價，付款後才扣行李空間；也可以公開出價等人接。含款項保管、評價與聯絡方式攔截。涵蓋日本、韓國、香港、泰國、新加坡、越南機場，後台管理審核、檢舉、匯率與獲利。首屏為機場照片，商品與旅程以照片卡呈現。訂單與會員為範例，付款為模擬。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -512,6 +512,12 @@ body.cs-on #csb .i1{opacity:0;transform:rotate(90deg) scale(.6)}body.cs-on #csb 
 </style><script>
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('csp')?.classList.contains('on')&&!document.querySelector('dialog[open]')){document.getElementById('csb')?.click()}if(e.target.id==='cs-t'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form?.requestSubmit()}});
 document.addEventListener('input',e=>{if(e.target.id!=='cs-t')return;const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px';const g=document.querySelector('.csx-go');if(g)g.disabled=!t.value.trim()});
+
+/* 加到主畫面 */
+(()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(location.hostname==='app.bytheway.tw'&&'serviceWorker' in navigator&&!location.pathname.startsWith('/admin'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+let ev=null;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent),k='btw-a2hs',seen=()=>{try{return localStorage.getItem(k)}catch(e){return 1}};
+const show=()=>{if(sa||seen()||innerWidth>640||document.getElementById('a2hs'))return;const d=document.createElement('div');d.id='a2hs';d.innerHTML=`<img src="/icon-192.png" alt=""><span><b>把順便買加到主畫面</b><small>${ev?'像 App 一樣全螢幕打開':'點 Safari 下方的分享鍵 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg>，選「加入主畫面」'}</small></span>${ev?'<button class="go" data-x="i">安裝</button>':''}<button data-x="x" aria-label="關閉">✕</button>`;d.addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;if(x==='i'&&ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null}try{localStorage.setItem(k,'1')}catch(e){}d.remove()});document.body.appendChild(d)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;setTimeout(show,1500)});if(ios)setTimeout(show,4000);if(sa)document.documentElement.classList.add('sa')}catch(e){}})();
 </script><style id="csx2">
 .csx-tabs{display:flex;gap:4px;padding:8px 12px;background:#121C25;border-top:1px solid rgba(255,255,255,.08)}
 .csx-tabs button{flex:1;min-height:34px;padding:6px 10px;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.7);font-size:14px;font-weight:700}
@@ -554,7 +560,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 footer{padding-block:20px!important;font-size:12.5px}
 .heat .row{display:flex!important;flex-wrap:wrap;gap:6px!important}.heat .pill{padding:4px 10px!important;font-size:13px!important;min-height:0}.heat p{font-size:15px}
 }
-</style><style id="adm">
+#a2hs{display:none}@media(max-width:640px){#a2hs{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:58;background:#121C25;color:#fff;border-radius:16px;padding:10px 10px 10px 12px;box-shadow:0 12px 30px -10px rgba(18,28,37,.5)}#a2hs img{width:36px;height:36px;border-radius:9px}#a2hs span{flex:1;display:grid;gap:1px;font-size:14px}#a2hs small{font-size:12px;color:#C9D2D8}#a2hs button{min-height:0;padding:6px 12px;font-size:13px}#a2hs [data-x=x]{background:none;border:0;color:#C9D2D8;box-shadow:none;padding:6px}}</style><style id="adm">
 body.adm header nav.site,body.adm #n-buy,body.adm #n-carry,body.adm #csb,body.adm #csp,body.adm footer .fl a.lnk{display:none!important}
 body.adm-wait main,body.adm-wait footer{display:none}
 #admgate:empty{display:none}#admgate{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:40px 20px}
