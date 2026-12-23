@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ByTheWay 順便買</title><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-512.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#FAF9F6">
+<script>
+// 手機或窄螢幕直接回到 App 本體
+(function(){try{if(Math.min(screen.width,innerWidth)<900||matchMedia('(pointer:coarse)').matches){var t=new URLSearchParams(location.search).get('to')||'/';if(t.charAt(0)!=='/'||t.charAt(1)==='/')t='/';location.replace(t)}}catch(e){}})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#121C25;
+background:radial-gradient(60% 80% at 100% 0%,rgba(207,35,32,.14),transparent 62%),radial-gradient(55% 75% at 0% 100%,rgba(18,28,37,.10),transparent 62%),linear-gradient(180deg,#FBFBF9,#F4EFEC);
+display:flex;align-items:center;justify-content:center;gap:72px;padding:32px}
+.side{max-width:340px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;margin-bottom:28px}
+.logo img{width:36px;height:36px;border-radius:9px}
+h1{font-size:40px;line-height:1.2;letter-spacing:.5px;margin-bottom:14px}
+h1 span{background:linear-gradient(95deg,#E0412F,#CF2320 50%,#A81A18);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:#5A6A75;font-size:16px;line-height:1.7}
+.qr{display:flex;align-items:center;gap:16px;margin:28px 0;background:#fff;border:1px solid #E2E8EB;border-radius:18px;padding:14px;box-shadow:0 10px 28px -14px rgba(18,28,37,.18)}
+.qr img{width:112px;height:112px;border-radius:8px}
+.qr b{display:block;font-size:16px;margin-bottom:4px}.qr small{color:#5A6A75;font-size:13px;line-height:1.6}
+a.pc{color:#5A6A75;font-size:14px}
+.phone{position:relative;width:410px;height:min(860px,calc(100vh - 64px));border-radius:54px;padding:12px;
+background:linear-gradient(150deg,#2A4053,#121C25 65%);box-shadow:0 40px 80px -30px rgba(18,28,37,.55),0 0 0 2px #0B131A inset}
+.phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#FBFBF9;display:block}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#0B131A;z-index:2;pointer-events:none}
+@media(max-width:980px){.side{display:none}}
+</style></head><body>
+<div class="side">
+  <div class="logo"><img src="/icon-192.png" alt="">ByTheWay 順便買</div>
+  <h1>你剛好出國，<br><span>我剛好想買。</span></h1>
+  <p>順便買是手機優先的 App。右邊可以直接操作，也可以用手機掃描，加到主畫面像 App 一樣打開。</p>
+  <div class="qr"><img src="/qr.png" alt="app.bytheway.tw 的 QR Code"><div><b>用手機打開</b><small>相機掃描 → 開啟網頁<br>再選「加入主畫面」</small></div></div>
+  <a class="pc" id="pc" href="/?view=pc">改用電腦版 →</a>
+</div>
+<div class="phone"><iframe id="app" title="ByTheWay 順便買" allow="camera; clipboard-write"></iframe></div>
+<script>
+(function(){var t=new URLSearchParams(location.search).get('to')||'/';if(t.charAt(0)!=='/'||t.charAt(1)==='/')t='/';
+var h=t.indexOf('#'),base=h<0?t:t.slice(0,h),hash=h<0?'':t.slice(h);
+document.getElementById('app').src=base+hash;
+var pc=document.getElementById('pc');pc.href=base+(base.indexOf('?')<0?'?':'&')+'view=pc'+hash;})();
+</script>
+</body></html>
