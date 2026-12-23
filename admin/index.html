@@ -519,6 +519,7 @@ body.cs-on #csb .i1{opacity:0;transform:rotate(90deg) scale(.6)}body.cs-on #csb 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('csp')?.classList.contains('on')&&!document.querySelector('dialog[open]')){document.getElementById('csb')?.click()}if(e.target.id==='cs-t'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form?.requestSubmit()}});
 document.addEventListener('input',e=>{if(e.target.id!=='cs-t')return;const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px';const g=document.querySelector('.csx-go');if(g)g.disabled=!t.value.trim()});
 
+try{if(window.self!==window.top)document.documentElement.classList.add('emb')}catch(e){}
 try{if(location.hostname==='app.bytheway.tw'&&window.self===window.top&&innerWidth>=900){const a=document.getElementById('toapp');if(a)a.hidden=false}}catch(e){}
 /* 加到主畫面 */
 (()=>{try{const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(location.hostname==='app.bytheway.tw'&&'serviceWorker' in navigator&&!location.pathname.startsWith('/admin'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -584,7 +585,7 @@ button.go{background:linear-gradient(135deg,#E5402F 0%,#CF2320 55%,#B01C19 100%)
 .mt4>div,.k>div{background:linear-gradient(180deg,var(--card) 0%,light-dark(#fbf6f5,#14293a) 100%)}
 .tabbar{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,transparent),var(--bg))}
 .how li>span{background:linear-gradient(135deg,#E5402F,#B01C19)!important}
-</style><style id="adm">
+html.emb{scrollbar-width:none}html.emb::-webkit-scrollbar{display:none}</style><style id="adm">
 body.adm header nav.site,body.adm #n-buy,body.adm #n-carry,body.adm #csb,body.adm #csp,body.adm footer .fl a.lnk{display:none!important}
 body.adm-wait main,body.adm-wait footer{display:none}
 #admgate:empty{display:none}#admgate{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:40px 20px}
