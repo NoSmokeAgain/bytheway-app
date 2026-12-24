@@ -351,7 +351,7 @@ const judgeItem=i=>{const L=Math.min(3,i.lim||3);if(!i.jpy)return{why:'價格待
 const mode=c=>S.cats.find(x=>x.name===c)?.mode||'off';
 const live=()=>{const n={};return S.items.filter(i=>i.on&&(AIR[i.air]||AREA[i.air])&&mode(i.cat)==='buy').map(i=>({...i,j:judgeItem(i)})).filter(i=>i.j.ok).map(i=>{const g=i.pin?0:i.j.big?5e3:i.j.trial?2e4:1e4,k=g+ctry(i.air);n[k]=(n[k]||0)+1;return{...i,o:g+n[k]*100+LAND.indexOf(ctry(i.air))}}).sort((a,b)=>a.o-b.o)};
 const NOGO='美妝保養、食品零食、香水、墨鏡、菸酒、藥品、電器';
-const canBuy=k=>{const TOP=['服飾','包包','鞋帽'],rk=c=>TOP.includes(c)?0:1,cs=S.cats.filter(c=>c.mode==='buy').map(c=>c.name).sort((x,y)=>rk(x)-rk(y)),L=live().filter(i=>ctry(i.air)===k).sort((x,y)=>rk(x.cat)-rk(y.cat)).slice(0,4);return `<div class="cb"><div class="cb1"><b>${esc(k)}可以帶</b>${cs.map(c=>`<i>${esc(c)}</i>`).join('')}</div>${L.length?`<ul class="cb2">${L.map(i=>`<li><span>${esc(i.name)}</span><small>當地約 ${(+i.jpy).toLocaleString()} ${esc(CUR[i.air]||'')}</small></li>`).join('')}</ul>`:''}<p class="cb3">不能帶：${NOGO}。台灣已有門市的品牌，經典款價差通常不大，找當地限定款比較划算。</p></div>`};
+const canBuy=k=>{const TOP=['服飾','包包','鞋帽'],rk=c=>TOP.includes(c)?0:1,cs=S.cats.filter(c=>c.mode==='buy').map(c=>c.name).sort((x,y)=>rk(x)-rk(y)),L=live().filter(i=>ctry(i.air)===k).sort((x,y)=>rk(x.cat)-rk(y.cat)).slice(0,4);return `<div class="kbuy"><div class="kbuy1"><b>${esc(k)}可以帶</b>${cs.map(c=>`<i>${esc(c)}</i>`).join('')}</div>${L.length?`<ul class="kbuy2">${L.map(i=>`<li><span>${esc(i.name)}</span><small>當地約 ${(+i.jpy).toLocaleString()} ${esc(CUR[i.air]||'')}</small></li>`).join('')}</ul>`:''}<p class="kbuy3">不能帶：${NOGO}。台灣已有門市的品牌，經典款價差通常不大，找當地限定款比較划算。</p></div>`};
 let FL={k:''},WHO=null;
 const picked=()=>S.items.find(i=>i.id==D['r-iid']);
 const opt=(a,v)=>a.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('');
@@ -746,12 +746,12 @@ footer .fl button.lnk{text-decoration:none;padding:6px 0;min-height:0;font-size:
 @media(min-width:761px){.cover h1,.cover p{max-width:min(40em,calc(100% - min(38%,460px) - 72px))!important}}
 @media(max-width:760px){header,footer,.atabs,.band{padding-left:20px!important;padding-right:20px!important}}
 </style><style id="cb-css">
-.cb{width:100%;box-sizing:border-box;margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#e6e0d4)}
-.cb1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cb1 b{margin-right:6px}
-.cb1 i{font-style:normal;font-size:13px;padding:3px 10px;border-radius:99px;background:#f3ede1}
-.cb2{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.cb2 li{display:flex;justify-content:space-between;gap:12px;font-size:14px}.cb2 li span{min-width:0}.cb2 small{white-space:nowrap;opacity:.65}
-.cb3{margin:10px 0 0;font-size:13px;opacity:.7}
+.kbuy{width:100%;box-sizing:border-box;margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line,#e6e0d4)}
+.kbuy1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kbuy1 b{margin-right:6px}
+.kbuy1 i{font-style:normal;font-size:13px;padding:3px 10px;border-radius:99px;background:#f3ede1}
+.kbuy2{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kbuy2 li{display:flex;justify-content:space-between;gap:12px;font-size:14px}.kbuy2 li span{min-width:0;flex:1 1 0}.kbuy2 small{flex:none}.kbuy2 small{white-space:nowrap;opacity:.65}
+.kbuy3{margin:10px 0 0;font-size:13px;opacity:.7}
 </style><style id="aco-css">
 .aco{display:block;width:72px;height:62px;overflow:visible;flex:none}
 .aco-empty,.aco-wait{margin:0 0 8px}
