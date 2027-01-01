@@ -4,7 +4,7 @@
 import json, os, sys, html, urllib.request, datetime, re
 
 SB = "https://othknykewhbvzrgxboms.supabase.co"
-KEY = "sb_publishable_da_SHni7Os7_f8LmIuqJHA_vMUJT"
+KEY = "sb_publishable_da_SHni7Os7_f8LmIuqJHA_vMUJTzuT"
 SITE = "https://app.bytheway.tw"
 CUR = {"JPY": "日圓", "KRW": "韓元", "USD": "美元", "THB": "泰銖", "HKD": "港幣", "CNY": "人民幣", "EUR": "歐元", "SGD": "新幣", "GBP": "英鎊", "TWD": "台幣"}
 
