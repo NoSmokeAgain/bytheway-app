@@ -16,7 +16,7 @@ def load():
             d = d[0]["c"]
         return d
     r = urllib.request.Request(SB + "/rest/v1/rpc/df_catalog", data=b"{}", method="POST",
-                               headers={"apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+                               headers={"apikey": KEY, "Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(r, timeout=40))
 
 
