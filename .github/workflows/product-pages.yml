@@ -1,7 +1,7 @@
 name: product-pages
 on:
   schedule:
-    - cron: '40 2,8,14,20 * * *'
+    - cron: '40 */2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
